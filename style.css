@@ -117,3 +117,13 @@ body {
     gap: 12px;
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181d15;
+    --text: #e7efe1;
+    --muted: #a3b09f;
+    --link: #a8c994;
+    --photo-border: rgba(255, 255, 255, 0.08);
+  }
+}
