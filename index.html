@@ -16,10 +16,10 @@
         <p class="tagline">AI Safety researcher</p>
 
         <p class="bio">
-          Hi, I'm Sid, a technical AI safety researcher in the Arcadia Impact Alignment team.
+          Hi, I'm <span class="note"><button class="note-trigger" type="button" aria-expanded="false" aria-describedby="name-note">Sid</button><span class="note-bubble" id="name-note" role="tooltip">Sometimes you'll see me referred to as Luke — that's still me!</span></span>, a technical AI safety researcher in the Arcadia Impact Alignment team, working with some of the UK AISI team.
         </p>
         <p class="bio">
-          Currently I focus on studying AI model motivations — why do current AIs behave the way they do, how could it go wrong, and how can we make sure it doesn't?
+          Currently I am studying AI model motivations — why do current AIs behave the way they do, how might they start behaving badly, and how can we make sure they don't?
         </p>
         <p class="bio">
           Previously, I completed a PhD in experimental particle physics (searching for new particles at the ATLAS experiment, LHC) and did my undergrad/masters in mathematics &amp; theoretical physics.
@@ -45,5 +45,18 @@
       <p>© 2026 Sid Baines</p>
     </footer>
   </main>
+  <script>
+    document.querySelectorAll('.note-trigger').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+      });
+    });
+    document.addEventListener('click', function (e) {
+      document.querySelectorAll('.note-trigger[aria-expanded="true"]').forEach(function (btn) {
+        if (!btn.parentNode.contains(e.target)) btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
 </body>
 </html>

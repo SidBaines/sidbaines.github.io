@@ -26,7 +26,7 @@ body {
 }
 
 .page {
-  max-width: 640px;
+  max-width: 940px;
   margin: 0 auto;
   padding: 64px 24px 48px;
 }
@@ -66,6 +66,68 @@ body {
 
 .bio {
   margin: 16px 0 0;
+}
+
+.note {
+  position: relative;
+  display: inline-block;
+}
+
+.note-trigger {
+  /* Reset button chrome so it reads as inline text */
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: help;
+  text-decoration: underline dotted var(--muted);
+  text-underline-offset: 3px;
+}
+
+.note-trigger:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.note-bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(260px, 80vw);
+  background: var(--text);
+  color: var(--bg);
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 8px 12px;
+  border-radius: 8px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 1;
+}
+
+.note-bubble::after {
+  /* Small arrow pointing down at the trigger word */
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--text);
+}
+
+.note:hover .note-bubble,
+.note-trigger:focus-visible + .note-bubble,
+.note-trigger[aria-expanded="true"] + .note-bubble {
+  visibility: visible;
+  opacity: 1;
 }
 
 .tagline + .bio {
@@ -123,6 +185,15 @@ body {
     order: -1;
     width: 160px;
     height: 160px;
+  }
+  /* Keep the tooltip bubble on-screen when the trigger is near the left edge */
+  .note-bubble {
+    left: 0;
+    transform: none;
+  }
+  .note-bubble::after {
+    left: 14px;
+    transform: none;
   }
 }
 
