@@ -4,6 +4,7 @@
   --muted: #4a5a48;
   --link: #3d5a31;
   --photo-border: rgba(0, 0, 0, 0.08);
+  --rule: rgba(31, 42, 28, 0.18);
 }
 
 * {
@@ -19,33 +20,29 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: 18px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .page {
-  max-width: 940px;
+  max-width: 668px;
   margin: 0 auto;
   padding: 64px 24px 48px;
 }
 
-.hero {
-  display: grid;
-  grid-template-columns: 1fr 200px;
-  gap: 28px;
-  align-items: start;
-}
-
+/* Text block contains the floated photo, so the links below never wrap around it */
 .hero-text {
-  min-width: 0;
+  display: flow-root;
 }
 
+/* Photo inset in the top-right corner; name, tagline and bio wrap around it */
 .photo {
-  display: block;
+  float: right;
   width: 200px;
   height: 200px;
+  margin: 6px 0 16px 32px;
   border-radius: 10px;
   object-fit: cover;
   box-shadow: inset 0 0 0 1px var(--photo-border);
@@ -53,7 +50,7 @@ body {
 
 .name {
   margin: 0;
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -61,7 +58,7 @@ body {
 .tagline {
   margin: 4px 0 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .bio {
@@ -102,7 +99,7 @@ body {
   max-width: min(260px, 80vw);
   background: var(--text);
   color: var(--bg);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
   padding: 8px 12px;
   border-radius: 8px;
@@ -135,7 +132,9 @@ body {
 }
 
 .links {
-  margin-top: 24px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -163,10 +162,65 @@ body {
   user-select: none;
 }
 
-.footer {
+.research {
   margin-top: 48px;
+}
+
+.section-heading {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.papers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.paper {
+  margin-top: 20px;
+}
+
+.paper-title {
+  color: var(--link);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.paper-title:hover {
+  text-decoration-thickness: 2px;
+}
+
+.paper-title:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.paper-authors,
+.paper-venue {
+  margin: 2px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.paper-authors strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.paper-venue {
+  font-size: 15px;
+}
+
+.footer {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .footer p {
@@ -177,14 +231,17 @@ body {
   .page {
     padding: 40px 20px 32px;
   }
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
   .photo {
-    order: -1;
-    width: 160px;
-    height: 160px;
+    width: 120px;
+    height: 120px;
+    margin: 4px 0 12px 18px;
+  }
+  /* Links wrap onto two lines here; drop the dots so none is left dangling */
+  .links {
+    gap: 8px 20px;
+  }
+  .sep {
+    display: none;
   }
   /* Keep the tooltip bubble on-screen when the trigger is near the left edge */
   .note-bubble {
@@ -204,5 +261,6 @@ body {
     --muted: #a3b09f;
     --link: #a8c994;
     --photo-border: rgba(255, 255, 255, 0.08);
+    --rule: rgba(231, 239, 225, 0.18);
   }
 }
